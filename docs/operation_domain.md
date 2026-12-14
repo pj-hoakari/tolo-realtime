@@ -14,7 +14,8 @@
 | 語 | 英語 | 内容 |
 |---|---|---|
 | オペレーション | Operation | 手動操作のハンドリング |
-| スタッフメッセージ | Staff Message | スタッフ間・ゲスト向けメッセージ<br>イベント全体へ送る。スレッド、個別の会話、返信、編集は持たない |
+| スタッフメッセージ | Staff Message | スタッフ間・ゲスト向けメッセージ<br>種類は通常のメッセージ・誘導情報共有・報告<br>イベント全体へ送る。スレッド、個別の会話、返信、編集は持たない |
+| 報告 | Staff Report | スタッフが現場の状況をスタッフへ伝えるスタッフメッセージ<br>優先度（低・中・高・緊急）を必ず持つ<br>表題は持たず、本文の 1 行目を表題として扱う |
 | 配置／配置替え | Assignment / Reassignment | スタッフの担当箇所（観測点・ゲート・任意のグラフ要素）の割当と変更<br>同一の配置先に複数のスタッフを置ける<br>ルート途中は配置位置（比率。表示用途のみ）<br>参照するのはゲート地点（設計層の ID）であり開閉状態ではない |
 | 提案配信 | Proposal Delivery | 提案・行列案内をスタッフ（アプリ）へ配る<br>ゲストへの誘導情報はスタッフがゲスト向けメッセージとして手動配信 |
 | リアルタイム配信 | Realtime Delivery | 開アプリへの配信（支援機構／GW経由）<br>最終更新IDによる変更通知＋pull、フォールバックはロングポーリング |
@@ -28,7 +29,7 @@
 
 | 区分 | イベント |
 |---|---|
-| スタッフ↔スタッフ | スタッフメッセージ送信された / StaffMessageSent<br>スタッフメッセージ取り下げられた / StaffMessageRevoked<br>誘導情報共有された / GuidanceInfoShared |
+| スタッフ↔スタッフ | スタッフメッセージ送信された / StaffMessageSent<br>スタッフメッセージ取り下げられた / StaffMessageRevoked<br>誘導情報共有された / GuidanceInfoShared<br>報告送信された / StaffReportSubmitted |
 | 運用操作 | 配置替え指示された / ReassignmentDirected<br>配置変更がシステム反映された / ReassignmentApplied |
 | 接続状態 | アプリ接続された / AppConnected<br>アプリ切断された / AppDisconnected |
 | 配送 | 配送振り分けされた / DeliveryRouted<br>リアルタイム配信された / RealtimeDelivered<br>プッシュ通知送信された / PushNotificationSent<br>プッシュ通知配信失敗した / PushNotificationFailed |
