@@ -16,7 +16,8 @@
 | スタッフ↔スタッフ | GuidanceInfoShared | Operation: StaffCommunicationService.ShareGuidanceInfo（`realtime-delivery` で接続中のスタッフへ配信） |
 | スタッフ↔スタッフ | StaffReportSubmitted | Operation: StaffCommunicationService.SendStaffReport（`realtime-delivery` で接続中のスタッフへ配信） |
 | 運用操作 | ReassignmentDirected | Operation: OperationControlService.DirectReassignment（`realtime-delivery` で接続中のスタッフへ配信） |
-| 運用操作 | ReassignmentApplied | Operation: OperationControlService.ApplyReassignment（状態が変わったときに `realtime-delivery` で接続中のスタッフへ配信） |
+| 運用操作 | ReassignmentAcknowledged | Operation: OperationControlService.AcknowledgeReassignment（状態が変わったときに `realtime-delivery` で接続中のスタッフへ配信） |
+| 運用操作 | ReassignmentArrived | Operation: OperationControlService.ArriveReassignment（状態が変わったときに `realtime-delivery` で接続中のスタッフへ配信） |
 | 接続状態 | AppConnected／AppDisconnected | スタッフアプリ → Operation: DeliveryCoordinationService.UpdateConnectionState（アプリが直接通知。Realtime は持続接続を持たないため接続検知を担わない） |
 | 配送 | DeliveryRouted | Operation: DeliveryCoordinationService.RequestProposalDelivery（観測から） |
 | 配送 | RealtimeDelivered | Operation が `realtime-delivery` トピックへ publish（PubSub）→ Realtime が購読して配信ログへ永続化 |
