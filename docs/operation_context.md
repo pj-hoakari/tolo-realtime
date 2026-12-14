@@ -14,6 +14,7 @@
 | スタッフ↔スタッフ | StaffMessageSent | Operation: StaffCommunicationService.SendStaffMessage（audience が STAFF を含むものは `realtime-delivery` で接続中のスタッフへ配信） |
 | スタッフ↔スタッフ | StaffMessageRevoked | Operation: StaffCommunicationService.RevokeStaffMessage（取り下げは `guest-messages` の revoked_message_ids で伝播） |
 | スタッフ↔スタッフ | GuidanceInfoShared | Operation: StaffCommunicationService.ShareGuidanceInfo（`realtime-delivery` で接続中のスタッフへ配信） |
+| スタッフ↔スタッフ | StaffReportSubmitted | Operation: StaffCommunicationService.SendStaffReport（`realtime-delivery` で接続中のスタッフへ配信） |
 | 運用操作 | ReassignmentDirected | Operation: OperationControlService.DirectReassignment（`realtime-delivery` で接続中のスタッフへ配信） |
 | 運用操作 | ReassignmentApplied | Operation: OperationControlService.ApplyReassignment（状態が変わったときに `realtime-delivery` で接続中のスタッフへ配信） |
 | 接続状態 | AppConnected／AppDisconnected | スタッフアプリ → Operation: DeliveryCoordinationService.UpdateConnectionState（アプリが直接通知。Realtime は持続接続を持たないため接続検知を担わない） |
