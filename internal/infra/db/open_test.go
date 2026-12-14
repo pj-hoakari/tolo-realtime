@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/XSAM/otelsql"
-	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 )
 
 func TestNormalizeQueryText(t *testing.T) {
