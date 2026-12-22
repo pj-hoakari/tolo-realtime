@@ -13,7 +13,7 @@ tool (
 require (
 	cloud.google.com/go/firestore v1.29.2
 	connectrpc.com/connect/v2 v2.2.0
-	connectrpc.com/otelconnect v0.12.0
+	connectrpc.com/otelconnect v0.12.1
 	firebase.google.com/go/v4 v4.23.0
 	github.com/XSAM/otelsql v0.44.0
 	github.com/go-logr/logr v1.4.4
