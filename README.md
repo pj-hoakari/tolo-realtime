@@ -1,5 +1,9 @@
 # tolo-realtime
 
+開いているスタッフアプリへ、Operation からの配信内容を届けるサービス（`tolo.realtime.v1`）  
+配信内容は DB に保存し、更新があったことを Firestore で知らせる。スタッフアプリは知らせを受けて配信内容を取得する  
+仕様は [docs/realtime_spec.md](docs/realtime_spec.md) にある
+
 ## 開発
 
 ### セットアップ
