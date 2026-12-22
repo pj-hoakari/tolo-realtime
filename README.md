@@ -1,5 +1,9 @@
 # tolo-realtime
 
+開いているスタッフアプリへ、Operation からの配信内容を届けるサービス（`tolo.realtime.v1`）  
+配信内容は DB に保存し、更新があったことを Firestore で知らせる。スタッフアプリは知らせを受けて配信内容を取得する  
+仕様は [docs/realtime_spec.md](docs/realtime_spec.md) にある
+
 ## 開発
 
 ### セットアップ
@@ -34,7 +38,7 @@ task e2e
 
 Docker Compose で PostgreSQL、Firebase のエミュレータ、サーバー、e2e テストのコンテナを起動し、e2e テストの終了コードで終わる。終了後に `docker compose --profile e2e down -v` で片付ける  
 e2e テストのコンテナは内部 JWT の JWKS を `:8080` で配信し、サーバーはそれを `INTERNAL_JWKS_URL=http://e2e:8080` で参照する  
-push の受け口に `DeliveryOrder` を送り、配信ログ、Firestore の最終更新 ID 文書、`FetchDeliveries`、`IssueFirestoreToken` のカスタムトークンとセキュリティルールを確かめる
+push の受信エンドポイントに `DeliveryOrder` を送り、配信ログ、Firestore の最終更新 ID 文書、`FetchDeliveries`、`IssueFirestoreToken` のカスタムトークンとセキュリティルールを確かめる
 
 ### Docker Compose での起動
 
@@ -74,7 +78,7 @@ RPC を呼び出すには Service Gateway 発行の内部 JWT が必要である
 ヘッダ・TLS・タイムアウトなどその他の `OTEL_EXPORTER_OTLP_*` は exporter がそのまま解釈する  
 ログは標準出力へ 1 行 1 件の JSON で書き出す
 
-### push の受け口
+### push の受信エンドポイント
 
 `realtime-delivery` の push は `POST /push/realtime-delivery` で受ける。Service Gateway を経由せず、内部 JWT も要求しない。到達を許す呼び出し元の制限はプラットフォームに任せる  
 本文は `tolo.operation.v1.DeliveryOrder` のバイト列で、配信ログに追記したうえで、Firestore の `deliveryNotifications/{event_id}` の `latestDeliveryId` をそのイベントの最後に届いた `delivery_id` に書き換える。同じ `delivery_id` の再配信は配信ログに追記せず、Firestore だけを書き直す  
