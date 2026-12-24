@@ -16,12 +16,7 @@ import (
 )
 
 func TestIssuedTokenVerifiesAgainstServedJWKS(t *testing.T) {
-	generator, err := jwtgen.NewGenerator("")
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	mux, err := newMux(generator)
+	mux, err := newMux()
 	if err != nil {
 		t.Fatal(err)
 	}

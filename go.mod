@@ -1,6 +1,6 @@
 module github.com/pj-hoakari/tolo-realtime
 
-go 1.27.4
+go 1.27.5
 
 tool (
 	connectrpc.com/connect/v2/cmd/protoc-gen-connect-go
@@ -21,7 +21,7 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/jmoiron/sqlx v1.4.0
-	github.com/pj-hoakari/internal-jwt-handling v0.5.1
+	github.com/pj-hoakari/internal-jwt-handling v0.6.0
 	github.com/pj-hoakari/protoc-gen-authz-go v0.4.2
 	github.com/pj-hoakari/tolo-operation v0.5.0
 	github.com/testcontainers/testcontainers-go v0.45.0
